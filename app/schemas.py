@@ -1,4 +1,5 @@
-from pydantic import BaseModel, ConfigDict, Field, HttpUrl
+from datetime import datetime
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, EmailStr
 
 class CafeBase(BaseModel):
     name: str = Field(..., min_length=2, max_length=250, examples=["Artcaffe Lagos"])
@@ -33,5 +34,19 @@ class CafeResponse(CafeBase):
     """Schema returned to clients — includes DB-generated IDs."""
     id: int
     owner_id: int | None = None
+
+    model_config = ConfigDict(from_attributes=True)
+
+class UserCreate(BaseModel):
+    """Schema for user registration (POST /users/)."""
+    email: EmailStr = Field(..., examples=["samuel@example.com"])
+    password: str = Field(..., min_length=8, max_length=100, examples=["StrongPass123"])
+
+class UserResponse(BaseModel):
+    """Schema returned to clients — strictly excludes hashed_password."""
+    id: int
+    email: EmailStr
+    is_active: bool
+    created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)

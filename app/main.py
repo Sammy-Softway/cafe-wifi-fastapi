@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from app import models
 from app.config import settings
 from app.database import engine
-from app.routers import cafes
+from app.routers import cafes, users
 
 models.Base.metadata.create_all(bind=engine)
 
@@ -14,6 +14,7 @@ app = FastAPI(
 )
 
 app.include_router(cafes.router)
+app.include_router(users.router)
 
 @app.get("/health", tags=["Health"])
 def health_check():
